@@ -1,0 +1,200 @@
+<div class="form-page fade-in">
+
+  <div class="page-header">
+    <div>
+      <span class="page-tag">
+        <i class="fa-solid fa-user-doctor"></i>
+        Doctor Management
+      </span>
+
+      <h1>
+        {{ isEditMode ? 'Edit Doctor' : 'Add New Doctor' }}
+      </h1>
+
+      <p>
+        {{ isEditMode
+            ? 'Update doctor information and clinic details'
+            : 'Register a new doctor into the clinic system' }}
+      </p>
+    </div>
+  </div>
+
+  <div class="form-card">
+
+    <form [formGroup]="doctorForm" (ngSubmit)="onSubmit()">
+
+      <div class="form-grid">
+
+        <!-- Name -->
+
+        <div class="form-group">
+          <label>
+            <i class="fa-solid fa-user"></i>
+            Full Name
+          </label>
+
+          <input
+            type="text"
+            placeholder="Dr. John Smith"
+            formControlName="doctorName"
+            [class.input-error]="f['doctorName'].invalid && f['doctorName'].touched">
+
+          @if (f['doctorName'].invalid && f['doctorName'].touched) {
+            <span class="error-text">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              Name is required
+            </span>
+          }
+        </div>
+
+        <!-- Specialization -->
+
+        <div class="form-group">
+          <label>
+            <i class="fa-solid fa-stethoscope"></i>
+            Specialization
+          </label>
+
+          <select formControlName="specialization">
+
+            <option value="" disabled>
+              Select specialization
+            </option>
+
+            @for (spec of specializations; track spec) {
+              <option [value]="spec">
+                {{ spec }}
+              </option>
+            }
+
+          </select>
+        </div>
+
+        <!-- Experience -->
+
+        <div class="form-group">
+          <label>
+            <i class="fa-solid fa-award"></i>
+            Experience
+          </label>
+
+          <input
+            type="number"
+            formControlName="experience">
+
+        </div>
+
+        <!-- Fee -->
+
+        <div class="form-group">
+          <label>
+            <i class="fa-solid fa-indian-rupee-sign"></i>
+            Consultation Fee
+          </label>
+
+          <input
+            type="number"
+            formControlName="consultationFee">
+        </div>
+
+        <!-- Phone -->
+
+        <div class="form-group">
+          <label>
+            <i class="fa-solid fa-phone"></i>
+            Phone
+          </label>
+
+          <input
+            type="text"
+            formControlName="phone">
+
+        </div>
+
+        <!-- Email -->
+
+        <div class="form-group">
+          <label>
+            <i class="fa-solid fa-envelope"></i>
+            Email
+          </label>
+
+          <input
+            type="email"
+            formControlName="email">
+        </div>
+
+        <!-- Password -->
+
+        <div class="form-group">
+          <label>
+            <i class="fa-solid fa-lock"></i>
+            {{ isEditMode ? 'New Password' : 'Password' }}
+          </label>
+
+          <input
+            type="password"
+            formControlName="password">
+        </div>
+
+        <!-- Gender -->
+
+        <div class="form-group">
+          <label>
+            <i class="fa-solid fa-venus-mars"></i>
+            Gender
+          </label>
+
+          <select formControlName="gender">
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <!-- Availability -->
+
+        <div class="form-group">
+          <label>
+            <i class="fa-solid fa-clock"></i>
+            Availability
+          </label>
+
+          <select formControlName="availability">
+            <option value="AVAILABLE">Available</option>
+            <option value="UNAVAILABLE">Unavailable</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+
+        <button
+          type="button"
+          class="btn-secondary"
+          (click)="onCancel()">
+
+          <i class="fa-solid fa-arrow-left"></i>
+
+          Cancel
+
+        </button>
+
+        <button
+          type="submit"
+          class="btn-primary">
+
+          <i class="fa-solid fa-check"></i>
+
+          {{ isEditMode ? 'Update Doctor' : 'Create Doctor' }}
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

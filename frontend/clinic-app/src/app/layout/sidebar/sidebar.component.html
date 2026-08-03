@@ -1,0 +1,66 @@
+<aside class="sidebar">
+
+  <!-- Logo -->
+
+  <div class="sidebar-brand">
+
+    <div class="brand-icon">
+      <i class="fa-solid fa-staff-snake"></i>
+    </div>
+
+    <div class="brand-info">
+
+      <h2>MediCare</h2>
+
+      <span>Clinic Management</span>
+
+    </div>
+
+  </div>
+
+  <!-- Navigation -->
+
+  <nav class="sidebar-nav">
+
+    @for (item of visibleNavItems; track item.route) {
+
+      <a
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-item"
+      >
+
+        <div class="nav-icon">
+
+          <i class="fa-solid" [class]="item.icon"></i>
+
+        </div>
+
+        <span>{{ item.label }}</span>
+
+      </a>
+
+    }
+
+  </nav>
+
+  <!-- Footer -->
+
+  <div class="sidebar-footer">
+
+    <div class="footer-version">
+
+      Version 1.0.0
+
+    </div>
+
+    <div class="footer-copy">
+
+      © 2026 MediCare
+
+    </div>
+
+  </div>
+
+</aside>

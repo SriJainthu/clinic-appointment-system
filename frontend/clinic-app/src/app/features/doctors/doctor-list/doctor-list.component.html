@@ -1,0 +1,398 @@
+<div class="doctors-page fade-in">
+
+  <!-- ================= HEADER ================= -->
+
+  <div class="page-header">
+
+    <div>
+
+      <span class="page-tag">
+        <i class="fa-solid fa-user-doctor"></i>
+        Doctor Management
+      </span>
+
+      <h1>Doctors</h1>
+
+      <p>
+        Manage all doctors, their availability and clinic information.
+      </p>
+
+    </div>
+
+    <button class="btn-primary" (click)="addDoctor()">
+
+      <i class="fa-solid fa-plus"></i>
+
+      <span>Add Doctor</span>
+
+    </button>
+
+  </div>
+
+  <!-- ================= QUICK STATS ================= -->
+
+  <div class="stats-row">
+
+    <div class="mini-card">
+
+      <div class="mini-icon blue">
+        <i class="fa-solid fa-user-doctor"></i>
+      </div>
+
+      <div>
+
+        <h3>{{ totalElements }}</h3>
+
+        <p>Total Doctors</p>
+
+      </div>
+
+    </div>
+
+    <div class="mini-card">
+
+      <div class="mini-icon green">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+
+      <div>
+
+        <h3>{{ doctors.length }}</h3>
+
+        <p>Current Page</p>
+
+      </div>
+
+    </div>
+
+    <div class="mini-card">
+
+      <div class="mini-icon orange">
+        <i class="fa-solid fa-layer-group"></i>
+      </div>
+
+      <div>
+
+        <h3>{{ totalPages }}</h3>
+
+        <p>Total Pages</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ================= TABLE ================= -->
+
+  <div class="table-card">
+
+    <div class="table-toolbar">
+
+      <div class="search-box">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+          type="text"
+          placeholder="Search doctors..."
+          [(ngModel)]="searchTerm"
+          (ngModelChange)="onSearchChange()">
+
+      </div>
+
+    </div>
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+
+        <tr>
+
+          <th>Doctor</th>
+
+          <th>Specialization</th>
+
+          <th>Experience</th>
+
+          <th>Contact</th>
+
+          <th>Consultation Fee</th>
+
+          <th>Status</th>
+
+          <th class="text-center">Actions</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        @for (doctor of doctors; track doctor.doctorId) {
+
+          <tr>
+
+            <!-- Doctor -->
+
+            <td>
+
+              <div class="doctor-cell">
+
+                <div class="avatar">
+
+                  {{ doctor.doctorName.charAt(0) }}
+
+                </div>
+
+                <div class="doctor-info">
+
+                  <span class="doctor-name">
+
+                    Dr. {{ doctor.doctorName }}
+
+                  </span>
+
+                  <small>ID :
+                    {{ doctor.doctorId }}
+                  </small>
+
+                </div>
+
+              </div>
+
+            </td>
+
+            <!-- Specialization -->
+
+            <td>
+
+              <span class="specialization-chip">
+
+                {{ doctor.specialization }}
+
+              </span>
+
+            </td>
+
+            <!-- Experience -->
+
+            <td>
+
+              {{ doctor.experience }} Years
+
+            </td>
+
+            <!-- Contact -->
+
+            <td>
+
+              <div class="contact-cell">
+
+                <span>
+
+                  {{ doctor.email }}
+
+                </span>
+
+                <small>
+
+                  {{ doctor.phone }}
+
+                </small>
+
+              </div>
+
+            </td>
+
+            <!-- Fee -->
+
+            <td>
+
+              <strong>
+
+                ₹ {{ doctor.consultationFee }}
+
+              </strong>
+
+            </td>
+
+            <!-- Availability -->
+
+            <td>
+
+              <span
+                class="badge"
+
+                [class.badge-available]="doctor.availability==='AVAILABLE'"
+
+                [class.badge-unavailable]="doctor.availability!=='AVAILABLE'">
+
+                <i
+                  class="fa-solid"
+
+                  [class.fa-circle-check]="doctor.availability==='AVAILABLE'"
+
+                  [class.fa-circle-xmark]="doctor.availability!=='AVAILABLE'">
+
+                </i>
+
+                {{ doctor.availability }}
+
+              </span>
+
+            </td>
+
+            <!-- Actions -->
+
+            <td>
+
+              <div class="action-buttons">
+
+                <button
+                  class="icon-btn edit"
+
+                  (click)="editDoctor(doctor)"
+
+                  title="Edit">
+
+                  <i class="fa-solid fa-pen"></i>
+
+                </button>
+
+                <button
+                  class="icon-btn delete"
+
+                  (click)="confirmDelete(doctor)"
+
+                  title="Delete">
+
+                  <i class="fa-solid fa-trash"></i>
+
+                </button>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+        }
+
+        @empty {
+
+          <tr>
+
+            <td colspan="7">
+
+              <div class="empty-state">
+
+                <i class="fa-solid fa-user-doctor"></i>
+
+                <h3>No Doctors Found</h3>
+
+                <p>
+                  There are no doctors matching your search.
+                </p>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+        }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- ================= PAGINATION ================= -->
+
+    @if(totalPages>1){
+
+    <div class="pagination">
+
+      <div class="page-info">
+
+        Showing
+
+        <strong>
+
+          {{ doctors.length }}
+
+        </strong>
+
+        of
+
+        <strong>
+
+          {{ totalElements }}
+
+        </strong>
+
+        doctors
+
+      </div>
+
+      <div class="page-buttons">
+
+        <button
+          (click)="goToPage(currentPage-1)"
+          [disabled]="currentPage===0">
+
+          <i class="fa-solid fa-chevron-left"></i>
+
+        </button>
+
+        @for(page of pageNumbers; track page){
+
+        <button
+
+          [class.active]="page===currentPage"
+
+          (click)="goToPage(page)">
+
+          {{ page+1 }}
+
+        </button>
+
+        }
+
+        <button
+
+          (click)="goToPage(currentPage+1)"
+
+          [disabled]="currentPage===totalPages-1">
+
+          <i class="fa-solid fa-chevron-right"></i>
+
+        </button>
+
+      </div>
+
+    </div>
+
+    }
+
+  </div>
+
+</div>
+
+<app-confirm-dialog
+
+  [isOpen]="deleteDialogOpen"
+
+  title="Delete Doctor?"
+
+  [message]="'Are you sure you want to delete Dr. ' + (doctorToDelete?.doctorName || '') + '? This action cannot be undone.'"
+
+  (confirmed)="onDeleteConfirmed()"
+
+  (cancelled)="onDeleteCancelled()">
+
+</app-confirm-dialog>

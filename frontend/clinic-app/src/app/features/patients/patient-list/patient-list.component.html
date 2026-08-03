@@ -1,0 +1,290 @@
+<div class="patients-page">
+
+  <div class="page-header">
+
+    <div>
+
+      <span class="page-badge">
+        <i class="fa-solid fa-hospital-user"></i>
+        Patient Management
+      </span>
+
+      <h1>Patients</h1>
+
+      <p>
+        View, search and manage registered patients in your clinic.
+      </p>
+
+    </div>
+
+    <button class="btn-primary" (click)="addPatient()">
+      <i class="fa-solid fa-user-plus"></i>
+      Add Patient
+    </button>
+
+  </div>
+
+  <div class="table-card">
+
+    <div class="table-toolbar">
+
+      <div class="search-box">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+          type="text"
+          placeholder="Search patient by name..."
+          [(ngModel)]="searchTerm"
+          (ngModelChange)="onSearchChange()"
+        />
+
+      </div>
+
+      <div class="table-info">
+        <i class="fa-solid fa-users"></i>
+        {{ totalElements }} Registered Patients
+      </div>
+
+    </div>
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>Patient</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Contact</th>
+            <th>Address</th>
+            <th style="text-align:center;">Actions</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          @for (patient of patients; track patient.patientId) {
+
+            <tr>
+
+              <td>
+
+                <div class="patient-name-cell">
+
+                  <div class="avatar">
+
+                    {{ patient.patientName.charAt(0).toUpperCase() }}
+
+                  </div>
+
+                  <div class="patient-info">
+
+                    <span class="patient-name">
+                      {{ patient.patientName }}
+                    </span>
+
+                    <small>
+                      Patient ID #{{ patient.patientId }}
+                    </small>
+
+                  </div>
+
+                </div>
+
+              </td>
+
+              <td>
+
+                <span class="age-chip">
+
+                  <i class="fa-solid fa-cake-candles"></i>
+
+                  {{ patient.age }}
+
+                </span>
+
+              </td>
+
+              <td>
+
+                <span
+                  class="gender-badge"
+                  [class.male]="patient.gender === 'Male'"
+                  [class.female]="patient.gender === 'Female'"
+                  [class.other]="patient.gender === 'Other'">
+
+                  {{ patient.gender }}
+
+                </span>
+
+              </td>
+
+              <td>
+
+                <div class="contact-cell">
+
+                  <span class="email">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    {{ patient.email }}
+
+                  </span>
+
+                  <span class="phone">
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    {{ patient.phone }}
+
+                  </span>
+
+                </div>
+
+              </td>
+
+              <td>
+
+                <div
+                  class="address-cell"
+                  [title]="patient.address">
+
+                  <i class="fa-solid fa-location-dot"></i>
+
+                  {{ patient.address || 'Not Provided' }}
+
+                </div>
+
+              </td>
+
+              <td>
+
+                <div class="actions-col">
+
+                  <button
+                    class="icon-action"
+                    (click)="editPatient(patient)"
+                    title="Edit Patient">
+
+                    <i class="fa-solid fa-pen"></i>
+
+                  </button>
+
+                  <button
+                    class="icon-action delete"
+                    (click)="confirmDelete(patient)"
+                    title="Delete Patient">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                  </button>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          }
+
+          @empty {
+
+            <tr>
+
+              <td colspan="6">
+
+                <div class="empty-state">
+
+                  <i class="fa-solid fa-user-slash"></i>
+
+                  <h3>No Patients Found</h3>
+
+                  <p>
+                    Try changing your search or add a new patient.
+                  </p>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    @if (totalPages > 1) {
+
+      <div class="pagination">
+
+        <div class="page-info">
+
+          Showing
+
+          <strong>{{ patients.length }}</strong>
+
+          of
+
+          <strong>{{ totalElements }}</strong>
+
+          patients
+
+        </div>
+
+        <div class="page-buttons">
+
+          <button
+            (click)="goToPage(currentPage - 1)"
+            [disabled]="currentPage === 0">
+
+            <i class="fa-solid fa-chevron-left"></i>
+
+          </button>
+
+          @for (page of pageNumbers; track page) {
+
+            <button
+              [class.active]="page === currentPage"
+              (click)="goToPage(page)">
+
+              {{ page + 1 }}
+
+            </button>
+
+          }
+
+          <button
+            (click)="goToPage(currentPage + 1)"
+            [disabled]="currentPage === totalPages - 1">
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+          </button>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</div>
+
+<app-confirm-dialog
+  [isOpen]="deleteDialogOpen"
+  title="Delete Patient?"
+  [message]="'Are you sure you want to delete ' + (patientToDelete?.patientName || '') + '? This action cannot be undone.'"
+  (confirmed)="onDeleteConfirmed()"
+  (cancelled)="onDeleteCancelled()">
+</app-confirm-dialog>

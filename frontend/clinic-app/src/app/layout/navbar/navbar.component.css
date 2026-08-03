@@ -1,0 +1,308 @@
+/* ===========================
+   NAVBAR
+=========================== */
+
+.navbar {
+  height: 78px;
+  background: rgba(255,255,255,.88);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid #eef2f7;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap:wrap;
+gap:16px;
+  padding: 0 34px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* ===========================
+   LEFT
+=========================== */
+
+.welcome-section {
+  display: flex;
+  flex-direction: column;
+  flex:1;
+min-width:250px;
+}
+
+.page-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #4f46e5;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.wave {
+  animation: wave 2s infinite;
+}
+
+@keyframes wave {
+
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+
+  20% {
+    transform: rotate(-15deg);
+  }
+
+  40% {
+    transform: rotate(15deg);
+  }
+
+  60% {
+    transform: rotate(-10deg);
+  }
+
+}
+
+.page-subtitle {
+  margin-top: 6px;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+/* ===========================
+   RIGHT
+=========================== */
+
+.navbar-right{
+
+display:flex;
+align-items:center;
+gap:18px;
+flex-shrink:0;
+
+}
+
+/* ===========================
+   ICON BUTTON
+=========================== */
+
+.icon-btn {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  border: none;
+  background: #f8fafc;
+  color: #64748b;
+  cursor: pointer;
+  font-size: 17px;
+  transition: .25s;
+}
+
+.icon-btn:hover {
+  background: #eef2ff;
+  color: #4f46e5;
+  transform: translateY(-2px);
+}
+
+.notification-dot {
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef4444;
+  border: 2px solid white;
+}
+
+/* ===========================
+   USER BUTTON
+=========================== */
+
+.user-menu {
+  position: relative;
+}
+
+.user-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  border: 1px solid #eef2f7;
+  padding: 8px 14px 8px 8px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.user-btn:hover {
+  box-shadow: 0 10px 25px rgba(0,0,0,.08);
+}
+
+.user-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg,#4f46e5,#7c3aed);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.user-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.user-role {
+  font-size: 11px;
+  color: #64748b;
+  text-transform: capitalize;
+}
+
+.dropdown-arrow {
+  color: #94a3b8;
+  transition: .25s;
+}
+
+.dropdown-arrow.rotate {
+  transform: rotate(180deg);
+}
+
+/* ===========================
+   DROPDOWN
+=========================== */
+
+.dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 12px);
+  width: 240px;
+  background: white;
+  border-radius: 18px;
+  border: 1px solid #eef2f7;
+  box-shadow: 0 18px 40px rgba(0,0,0,.12);
+  overflow: hidden;
+  animation: dropdown .18s ease;
+}
+
+@keyframes dropdown {
+
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+.dropdown-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.avatar-large {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg,#4f46e5,#7c3aed);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.dropdown-name {
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.dropdown-role {
+  font-size: 12px;
+  color: #64748b;
+  text-transform: capitalize;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 18px;
+  border: none;
+  background: white;
+  color: #334155;
+  text-decoration: none;
+  cursor: pointer;
+  transition: .2s;
+  font-size: 14px;
+}
+
+.dropdown-item:hover {
+  background: #f8fafc;
+}
+
+.logout-item {
+  border-top: 1px solid #eef2f7;
+  color: #ef4444;
+}
+
+.logout-item:hover {
+  background: #fef2f2;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width:768px){
+
+.page-subtitle{
+display:none;
+}
+
+.page-badge{
+display:none;
+}
+
+.user-info{
+display:none;
+}
+
+.navbar{
+padding:0 20px;
+}
+
+}

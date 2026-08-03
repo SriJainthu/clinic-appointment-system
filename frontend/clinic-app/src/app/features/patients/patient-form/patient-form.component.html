@@ -1,0 +1,250 @@
+<div class="form-page">
+
+  <div class="page-header">
+    <div>
+      <span class="page-badge">
+        <i class="fa-solid fa-hospital-user"></i>
+        Patient Management
+      </span>
+
+      <h1>
+        {{ isEditMode ? 'Edit Patient Profile' : 'Register New Patient' }}
+      </h1>
+
+      <p>
+        {{
+          isEditMode
+            ? 'Update patient details and medical information.'
+            : 'Complete the form below to register a new patient.'
+        }}
+      </p>
+    </div>
+  </div>
+
+  <div class="form-card">
+
+    <div class="form-progress"></div>
+
+    <form [formGroup]="patientForm" (ngSubmit)="onSubmit()">
+
+      <div class="section-title">
+        <i class="fa-solid fa-user"></i>
+        <span>Personal Information</span>
+      </div>
+
+      <div class="form-grid">
+
+        <!-- Full Name -->
+
+        <div class="form-group">
+          <label>Full Name</label>
+
+          <div class="input-wrapper">
+            <i class="fa-solid fa-user input-icon"></i>
+
+            <input
+              type="text"
+              formControlName="patientName"
+              placeholder="Enter patient's full name"
+              [class.input-error]="f['patientName'].invalid && f['patientName'].touched"
+            />
+          </div>
+
+          @if (f['patientName'].invalid && f['patientName'].touched) {
+            <span class="error-text">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              Name is required
+            </span>
+          }
+        </div>
+
+        <!-- Age -->
+
+        <div class="form-group">
+          <label>Age</label>
+
+          <div class="input-wrapper">
+            <i class="fa-solid fa-cake-candles input-icon"></i>
+
+            <input
+              type="number"
+              formControlName="age"
+              min="0"
+              max="120"
+              placeholder="Age"
+              [class.input-error]="f['age'].invalid && f['age'].touched"
+            />
+          </div>
+
+          @if (f['age'].invalid && f['age'].touched) {
+            <span class="error-text">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              Enter a valid age
+            </span>
+          }
+        </div>
+
+        <!-- Gender -->
+
+        <div class="form-group">
+          <label>Gender</label>
+
+          <div class="input-wrapper">
+            <i class="fa-solid fa-venus-mars input-icon"></i>
+
+            <select formControlName="gender">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Phone -->
+
+        <div class="form-group">
+          <label>Phone Number</label>
+
+          <div class="input-wrapper">
+            <i class="fa-solid fa-phone input-icon"></i>
+
+            <input
+              type="text"
+              formControlName="phone"
+              placeholder="10-digit mobile number"
+              [class.input-error]="f['phone'].invalid && f['phone'].touched"
+            />
+          </div>
+
+          @if (f['phone'].invalid && f['phone'].touched) {
+            <span class="error-text">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              Enter a valid phone number
+            </span>
+          }
+        </div>
+
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div class="section-title">
+        <i class="fa-solid fa-address-card"></i>
+        <span>Account Information</span>
+      </div>
+
+      <div class="form-grid">
+
+        <!-- Email -->
+
+        <div class="form-group">
+          <label>Email Address</label>
+
+          <div class="input-wrapper">
+            <i class="fa-solid fa-envelope input-icon"></i>
+
+            <input
+              type="email"
+              formControlName="email"
+              placeholder="patient@example.com"
+              [class.input-error]="f['email'].invalid && f['email'].touched"
+            />
+          </div>
+
+          @if (f['email'].invalid && f['email'].touched) {
+            <span class="error-text">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              Enter a valid email address
+            </span>
+          }
+        </div>
+
+        <!-- Password -->
+
+        <div class="form-group">
+          <label>
+            {{ isEditMode ? 'New Password (Optional)' : 'Password' }}
+          </label>
+
+          <div class="input-wrapper">
+            <i class="fa-solid fa-lock input-icon"></i>
+
+            <input
+              type="password"
+              formControlName="password"
+              [placeholder]="
+                isEditMode
+                  ? 'Leave blank to keep current password'
+                  : 'Minimum 6 characters'
+              "
+              [class.input-error]="f['password'].invalid && f['password'].touched"
+            />
+          </div>
+
+          @if (f['password'].invalid && f['password'].touched) {
+            <span class="error-text">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              Password must contain at least 6 characters
+            </span>
+          }
+        </div>
+
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div class="section-title">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>Address</span>
+      </div>
+
+      <div class="form-grid">
+
+        <div class="form-group full-width">
+
+          <label>Residential Address</label>
+
+          <div class="input-wrapper">
+            <i class="fa-solid fa-house input-icon"></i>
+
+            <input
+              type="text"
+              formControlName="address"
+              placeholder="Street, City, State, ZIP Code"
+            />
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+
+        <button
+          type="button"
+          class="btn-secondary"
+          (click)="onCancel()">
+
+          <i class="fa-solid fa-arrow-left"></i>
+
+          Cancel
+
+        </button>
+
+        <button
+          type="submit"
+          class="btn-primary">
+
+          <i class="fa-solid fa-circle-check"></i>
+
+          {{ isEditMode ? 'Update Patient' : 'Register Patient' }}
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

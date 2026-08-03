@@ -1,0 +1,399 @@
+/* ==========================================
+   OVERLAY
+========================================== */
+
+.dialog-overlay{
+
+position:fixed;
+inset:0;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+padding:24px;
+
+background:rgba(15,23,42,.45);
+backdrop-filter:blur(10px);
+
+z-index:1000;
+
+animation:overlayFade .28s ease;
+
+}
+
+
+/* ==========================================
+   DIALOG
+========================================== */
+
+.dialog-box{
+
+position:relative;
+
+width:100%;
+max-width:430px;
+
+padding:36px 34px;
+
+border-radius:28px;
+
+background:
+rgba(255,255,255,.92);
+
+backdrop-filter:blur(18px);
+
+overflow:hidden;
+
+border:1px solid rgba(255,255,255,.6);
+
+box-shadow:
+0 30px 70px rgba(15,23,42,.22);
+
+animation:dialogPop .32s cubic-bezier(.2,.9,.25,1);
+
+}
+
+
+/* ==========================================
+   TOP GLOW
+========================================== */
+
+.dialog-glow{
+
+position:absolute;
+
+top:-90px;
+left:50%;
+
+transform:translateX(-50%);
+
+width:260px;
+height:180px;
+
+background:
+radial-gradient(circle,
+rgba(99,102,241,.28),
+transparent 70%);
+
+pointer-events:none;
+
+}
+
+
+/* ==========================================
+   ICON
+========================================== */
+
+.dialog-icon{
+
+width:82px;
+height:82px;
+
+margin:auto;
+
+border-radius:22px;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:
+linear-gradient(135deg,#f97316,#ef4444);
+
+color:white;
+
+font-size:30px;
+
+box-shadow:
+0 15px 35px rgba(239,68,68,.35);
+
+animation:iconFloat 2.6s ease-in-out infinite;
+
+}
+
+
+/* ==========================================
+   CONTENT
+========================================== */
+
+.dialog-content{
+
+text-align:center;
+
+margin-top:24px;
+margin-bottom:30px;
+
+}
+
+.dialog-title{
+
+margin:0;
+
+font-size:24px;
+
+font-weight:700;
+
+color:#0f172a;
+
+}
+
+.dialog-message{
+
+margin-top:12px;
+
+font-size:15px;
+
+line-height:1.7;
+
+color:#64748b;
+
+}
+
+
+/* ==========================================
+   ACTIONS
+========================================== */
+
+.dialog-actions{
+
+display:flex;
+
+gap:14px;
+
+}
+
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.btn-cancel,
+.btn-confirm{
+
+flex:1;
+
+display:flex;
+justify-content:center;
+align-items:center;
+gap:10px;
+
+height:52px;
+
+border-radius:16px;
+
+border:none;
+
+cursor:pointer;
+
+font-size:14px;
+font-weight:700;
+
+transition:.28s;
+
+}
+
+
+/* ==========================================
+   CANCEL
+========================================== */
+
+.btn-cancel{
+
+background:#f8fafc;
+
+border:1px solid #e2e8f0;
+
+color:#475569;
+
+}
+
+.btn-cancel:hover{
+
+background:#eef2ff;
+
+border-color:#c7d2fe;
+
+transform:translateY(-3px);
+
+box-shadow:
+0 12px 25px rgba(99,102,241,.12);
+
+}
+
+.btn-cancel:active{
+
+transform:scale(.97);
+
+}
+
+
+/* ==========================================
+   CONFIRM
+========================================== */
+
+.btn-confirm{
+
+color:white;
+
+background:
+linear-gradient(
+135deg,
+#ef4444,
+#dc2626);
+
+box-shadow:
+0 14px 28px rgba(239,68,68,.28);
+
+}
+
+.btn-confirm:hover{
+
+transform:
+translateY(-3px);
+
+box-shadow:
+0 20px 38px rgba(239,68,68,.38);
+
+}
+
+.btn-confirm:active{
+
+transform:scale(.97);
+
+}
+
+
+/* ==========================================
+   ICONS
+========================================== */
+
+.btn-confirm i,
+.btn-cancel i{
+
+font-size:15px;
+
+}
+
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes overlayFade{
+
+from{
+
+opacity:0;
+
+}
+
+to{
+
+opacity:1;
+
+}
+
+}
+
+@keyframes dialogPop{
+
+0%{
+
+opacity:0;
+
+transform:
+translateY(30px)
+scale(.92);
+
+}
+
+70%{
+
+transform:
+translateY(-4px)
+scale(1.02);
+
+}
+
+100%{
+
+opacity:1;
+
+transform:
+translateY(0)
+scale(1);
+
+}
+
+}
+
+@keyframes iconFloat{
+
+0%{
+
+transform:
+translateY(0);
+
+}
+
+50%{
+
+transform:
+translateY(-8px);
+
+}
+
+100%{
+
+transform:
+translateY(0);
+
+}
+
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media(max-width:576px){
+
+.dialog-box{
+
+padding:30px 24px;
+
+border-radius:22px;
+
+}
+
+.dialog-title{
+
+font-size:21px;
+
+}
+
+.dialog-actions{
+
+flex-direction:column;
+
+}
+
+.btn-cancel,
+.btn-confirm{
+
+width:100%;
+
+}
+
+.dialog-icon{
+
+width:72px;
+height:72px;
+
+font-size:26px;
+
+}
+
+}

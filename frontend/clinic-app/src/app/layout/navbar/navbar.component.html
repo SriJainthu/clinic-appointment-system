@@ -1,0 +1,116 @@
+<header class="navbar">
+
+  <div class="navbar-left">
+
+    <div class="welcome-section">
+
+      <span class="page-badge">
+        <i class="fa-solid fa-heart-pulse"></i>
+        MediCare Clinic
+      </span>
+
+      <h2 class="page-title">
+        Welcome back{{ currentUser ? ', ' + currentUser.name : '' }}
+        <span class="wave">👋</span>
+      </h2>
+
+      <p class="page-subtitle">
+        Hope you're having a productive day.
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="navbar-right">
+
+    <button class="icon-btn" title="Notifications">
+
+      <i class="fa-solid fa-bell"></i>
+
+      <span class="notification-dot"></span>
+
+    </button>
+
+    <div class="user-menu">
+
+      <button
+        class="user-btn"
+        (click)="toggleDropdown()">
+
+        <div class="user-avatar">
+          {{ currentUser?.name?.charAt(0)?.toUpperCase() }}
+        </div>
+
+        <div class="user-info">
+
+          <span class="user-name">
+            {{ currentUser?.name }}
+          </span>
+
+          <span class="user-role">
+            {{ role }}
+          </span>
+
+        </div>
+
+        <i
+          class="fa-solid fa-chevron-down dropdown-arrow"
+          [class.rotate]="dropdownOpen">
+        </i>
+
+      </button>
+
+      @if (dropdownOpen) {
+
+      <div class="dropdown-menu">
+
+        <div class="dropdown-header">
+
+          <div class="avatar-large">
+            {{ currentUser?.name?.charAt(0)?.toUpperCase() }}
+          </div>
+
+          <div>
+
+            <div class="dropdown-name">
+              {{ currentUser?.name }}
+            </div>
+
+            <div class="dropdown-role">
+              {{ role }}
+            </div>
+
+          </div>
+
+        </div>
+
+     <a
+  routerLink="/profile"
+  class="dropdown-item"
+  (click)="closeDropdown()">
+
+  <i class="fa-solid fa-user"></i>
+  My Profile
+
+</a>
+
+        <button
+          class="dropdown-item logout-item"
+          (click)="logout()">
+
+          <i class="fa-solid fa-right-from-bracket"></i>
+
+          Logout
+
+        </button>
+
+      </div>
+
+      }
+
+    </div>
+
+  </div>
+
+</header>

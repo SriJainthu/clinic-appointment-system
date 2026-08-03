@@ -1,0 +1,218 @@
+<div class="form-page">
+
+  <div class="page-header">
+    <div>
+      <div class="page-badge">
+        <i class="fa-solid fa-calendar-check"></i>
+        Appointment Management
+      </div>
+
+      <h1>
+        {{ isEditMode ? 'Edit Appointment' : 'Book Appointment' }}
+      </h1>
+
+      <p>
+        {{
+          isEditMode
+            ? 'Modify appointment schedule and patient details.'
+            : 'Schedule a new appointment between a doctor and patient.'
+        }}
+      </p>
+    </div>
+  </div>
+
+  <div class="form-card">
+
+    <div class="form-progress"></div>
+
+    <form [formGroup]="appointmentForm" (ngSubmit)="onSubmit()">
+
+      <!-- ========================= -->
+      <!-- Appointment Information -->
+      <!-- ========================= -->
+
+      <div class="section-title">
+        <i class="fa-solid fa-calendar-days"></i>
+        Appointment Information
+      </div>
+
+      <div class="form-grid">
+
+        <!-- Patient -->
+
+        <div class="form-group">
+          <label>Patient</label>
+
+          <div class="input-wrapper">
+            <i class="fa-solid fa-user input-icon"></i>
+
+            <select
+              formControlName="patientId"
+              [class.input-error]="f['patientId'].invalid && f['patientId'].touched">
+
+              <option [ngValue]="null" disabled>
+                Select Patient
+              </option>
+
+              @for (patient of patients; track patient.patientId) {
+                <option [ngValue]="patient.patientId">
+                  {{ patient.patientName }} • {{ patient.phone }}
+                </option>
+              }
+
+            </select>
+          </div>
+
+          @if (f['patientId'].invalid && f['patientId'].touched) {
+            <span class="error-text">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              Please select a patient
+            </span>
+          }
+
+        </div>
+
+        <!-- Doctor -->
+
+        <div class="form-group">
+          <label>Doctor</label>
+
+          <div class="input-wrapper">
+            <i class="fa-solid fa-user-doctor input-icon"></i>
+
+            <select
+              formControlName="doctorId"
+              [class.input-error]="f['doctorId'].invalid && f['doctorId'].touched">
+
+              <option [ngValue]="null" disabled>
+                Select Doctor
+              </option>
+
+              @for (doctor of doctors; track doctor.doctorId) {
+                <option [ngValue]="doctor.doctorId">
+                  Dr. {{ doctor.doctorName }} • {{ doctor.specialization }}
+                </option>
+              }
+
+            </select>
+          </div>
+
+          @if (f['doctorId'].invalid && f['doctorId'].touched) {
+            <span class="error-text">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              Please select a doctor
+            </span>
+          }
+
+        </div>
+
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- ========================= -->
+      <!-- Schedule -->
+      <!-- ========================= -->
+
+      <div class="section-title">
+        <i class="fa-solid fa-clock"></i>
+        Schedule
+      </div>
+
+      <div class="form-grid">
+
+        <!-- Date -->
+
+        <div class="form-group">
+
+          <label>Appointment Date</label>
+
+          <div class="input-wrapper">
+            <i class="fa-solid fa-calendar input-icon"></i>
+
+            <input
+              type="date"
+              formControlName="appointmentDate"
+              [min]="minDate"
+              [class.input-error]="
+                f['appointmentDate'].invalid &&
+                f['appointmentDate'].touched
+              " />
+          </div>
+
+          @if (f['appointmentDate'].invalid && f['appointmentDate'].touched) {
+            <span class="error-text">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              Please choose a date
+            </span>
+          }
+
+        </div>
+
+        <!-- Time -->
+
+        <div class="form-group">
+
+          <label>Appointment Time</label>
+
+          <div class="input-wrapper">
+            <i class="fa-solid fa-clock input-icon"></i>
+
+            <input
+              type="time"
+              formControlName="appointmentTime"
+              [class.input-error]="
+                f['appointmentTime'].invalid &&
+                f['appointmentTime'].touched
+              " />
+          </div>
+
+          @if (f['appointmentTime'].invalid && f['appointmentTime'].touched) {
+            <span class="error-text">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              Please choose a time
+            </span>
+          }
+
+        </div>
+
+      </div>
+
+      <!-- ========================= -->
+      <!-- Buttons -->
+      <!-- ========================= -->
+
+      <div class="form-actions">
+
+        <button
+          type="button"
+          class="btn-secondary"
+          (click)="onCancel()">
+
+          <i class="fa-solid fa-arrow-left"></i>
+
+          Cancel
+
+        </button>
+
+        <button
+          type="submit"
+          class="btn-primary">
+
+          <i class="fa-solid fa-calendar-check"></i>
+
+          {{
+            isEditMode
+              ? 'Update Appointment'
+              : 'Book Appointment'
+          }}
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

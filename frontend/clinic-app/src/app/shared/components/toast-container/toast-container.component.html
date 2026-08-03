@@ -1,0 +1,46 @@
+<div class="toast-container">
+
+  @for (toast of toastService.toasts(); track toast.id) {
+
+  <div class="toast" [class]="'toast-' + toast.type">
+
+    <div class="toast-accent"></div>
+
+    <div class="toast-icon">
+
+      <i class="fa-solid" [class]="iconFor(toast.type)"></i>
+
+    </div>
+
+    <div class="toast-content">
+
+      <div class="toast-title">
+
+        {{ titleFor(toast.type) }}
+
+      </div>
+
+      <div class="toast-message">
+
+        {{ toast.message }}
+
+      </div>
+
+    </div>
+
+    <button
+      class="toast-close"
+      (click)="toastService.dismiss(toast.id)"
+      aria-label="Close">
+
+      <i class="fa-solid fa-xmark"></i>
+
+    </button>
+
+    <div class="toast-progress"></div>
+
+  </div>
+
+  }
+
+</div>

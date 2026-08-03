@@ -1,0 +1,247 @@
+/* ===========================
+   APP LAYOUT
+=========================== */
+.app-layout{
+    min-height:100vh;
+    background:#f8fafc;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ===========================
+   ANIMATED BACKGROUND WRAPPER
+=========================== */
+.animated-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #f8fafc;
+}
+
+/* ---- Animated mesh gradient (the "aurora" layer) ---- */
+.mesh-gradient {
+  position: absolute;
+  inset: -10%;
+  background:
+    radial-gradient(at 20% 20%, rgba(165, 180, 252, 0.35) 0px, transparent 50%),
+    radial-gradient(at 80% 15%, rgba(147, 197, 253, 0.30) 0px, transparent 50%),
+    radial-gradient(at 15% 80%, rgba(196, 181, 253, 0.30) 0px, transparent 50%),
+    radial-gradient(at 85% 85%, rgba(253, 186, 220, 0.25) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, rgba(224, 231, 255, 0.4) 0px, transparent 60%);
+  background-size: 200% 200%;
+  filter: blur(10px);
+  animation: meshShift 20s ease-in-out infinite;
+}
+
+@keyframes meshShift {
+  0%   { background-position: 0% 0%, 100% 0%, 0% 100%, 100% 100%, 50% 50%; }
+  25%  { background-position: 20% 30%, 80% 20%, 10% 70%, 90% 90%, 60% 40%; }
+  50%  { background-position: 40% 10%, 60% 40%, 30% 90%, 70% 70%, 40% 60%; }
+  75%  { background-position: 10% 40%, 90% 60%, 20% 60%, 80% 80%, 55% 45%; }
+  100% { background-position: 0% 0%, 100% 0%, 0% 100%, 100% 100%, 50% 50%; }
+}
+
+/* ---- Floating orbs/blobs ---- */
+.bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.4;
+  animation: drift 24s ease-in-out infinite, wiggle 9s ease-in-out infinite;
+}
+
+.blob-1 {
+  width: 460px; height: 460px;
+  top: -100px; left: 18%;
+  background: radial-gradient(circle, #a5b4fc, #818cf8);
+  animation-duration: 26s, 8s;
+}
+
+.blob-2 {
+  width: 380px; height: 380px;
+  top: 45%; right: -90px;
+  background: radial-gradient(circle, #93c5fd, #60a5fa);
+  animation-duration: 30s, 10s;
+  animation-delay: -8s, -2s;
+}
+
+.blob-3 {
+  width: 340px; height: 340px;
+  bottom: -90px; left: 32%;
+  background: radial-gradient(circle, #c4b5fd, #a78bfa);
+  animation-duration: 22s, 7s;
+  animation-delay: -14s, -4s;
+}
+
+.blob-4 {
+  width: 280px; height: 280px;
+  top: 15%; right: 25%;
+  background: radial-gradient(circle, #fbcfe8, #f9a8d4);
+  animation-duration: 28s, 11s;
+  animation-delay: -5s, -6s;
+  opacity: 0.3;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(50px, 35px) scale(1.1); }
+  66%      { transform: translate(-35px, -25px) scale(0.92); }
+}
+
+@keyframes wiggle {
+  0%, 100% { border-radius: 50%; }
+  50%      { border-radius: 45% 55% 60% 40% / 50% 45% 55% 50%; }
+}
+
+/* ---- Floating particles ---- */
+.particles {
+  position: absolute;
+  inset: 0;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(129, 140, 248, 0.5);
+  border-radius: 50%;
+  animation: floatUp linear infinite;
+}
+
+/* distribute particles across the screen with varied timing/position using nth-child */
+.particle:nth-child(1)  { left: 5%;  top: 90%; animation-duration: 18s; animation-delay: 0s; }
+.particle:nth-child(2)  { left: 12%; top: 95%; animation-duration: 22s; animation-delay: 2s; }
+.particle:nth-child(3)  { left: 20%; top: 85%; animation-duration: 16s; animation-delay: 1s; }
+.particle:nth-child(4)  { left: 28%; top: 92%; animation-duration: 24s; animation-delay: 4s; }
+.particle:nth-child(5)  { left: 35%; top: 88%; animation-duration: 19s; animation-delay: 3s; }
+.particle:nth-child(6)  { left: 42%; top: 96%; animation-duration: 21s; animation-delay: 0.5s; }
+.particle:nth-child(7)  { left: 50%; top: 90%; animation-duration: 17s; animation-delay: 5s; }
+.particle:nth-child(8)  { left: 58%; top: 94%; animation-duration: 23s; animation-delay: 2.5s; }
+.particle:nth-child(9)  { left: 65%; top: 87%; animation-duration: 20s; animation-delay: 1.5s; }
+.particle:nth-child(10) { left: 72%; top: 93%; animation-duration: 18s; animation-delay: 3.5s; }
+.particle:nth-child(11) { left: 80%; top: 89%; animation-duration: 25s; animation-delay: 4.5s; }
+.particle:nth-child(12) { left: 88%; top: 95%; animation-duration: 19s; animation-delay: 0.8s; }
+.particle:nth-child(13) { left: 95%; top: 91%; animation-duration: 22s; animation-delay: 2.2s; }
+.particle:nth-child(14) { left: 8%;  top: 98%; animation-duration: 20s; animation-delay: 1.8s; }
+.particle:nth-child(15) { left: 15%; top: 84%; animation-duration: 24s; animation-delay: 3.2s; }
+.particle:nth-child(16) { left: 24%; top: 97%; animation-duration: 17s; animation-delay: 5.5s; }
+.particle:nth-child(17) { left: 33%; top: 86%; animation-duration: 21s; animation-delay: 0.3s; }
+.particle:nth-child(18) { left: 40%; top: 99%; animation-duration: 23s; animation-delay: 2.8s; }
+.particle:nth-child(19) { left: 48%; top: 83%; animation-duration: 18s; animation-delay: 4.2s; }
+.particle:nth-child(20) { left: 55%; top: 97%; animation-duration: 20s; animation-delay: 1.2s; }
+.particle:nth-child(21) { left: 63%; top: 91%; animation-duration: 25s; animation-delay: 3.8s; }
+.particle:nth-child(22) { left: 70%; top: 85%; animation-duration: 19s; animation-delay: 0.6s; }
+.particle:nth-child(23) { left: 78%; top: 98%; animation-duration: 22s; animation-delay: 2.6s; }
+.particle:nth-child(24) { left: 90%; top: 82%; animation-duration: 24s; animation-delay: 4.8s; }
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(0.6);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  90% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-100vh) scale(1);
+    opacity: 0;
+  }
+}
+
+/* ---- Faint grid overlay for depth ---- */
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+
+/* respect users who've asked for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .bg-blob, .mesh-gradient, .particle {
+    animation: none !important;
+  }
+}
+
+/* ===========================
+   SIDEBAR
+=========================== */
+.layout-sidebar {
+  position: relative;
+  z-index: 10;
+}
+
+/* ===========================
+   MAIN AREA
+=========================== */
+.layout-main{
+    position: relative;
+    z-index: 1;
+    margin-left:260px;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    background: transparent;
+    width:auto;
+}
+
+/* ===========================
+   NAVBAR (glass effect)
+=========================== */
+.layout-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(248, 250, 252, 0.65);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  transition: background 0.3s ease;
+}
+
+/* ===========================
+   PAGE CONTENT
+=========================== */
+.page-wrapper{
+padding:30px;
+width:100%;
+box-sizing:border-box;
+overflow-x:hidden;
+animation: pageIn 0.35s ease-out;
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.page-container {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 1024px) {
+  .layout-sidebar { width: 220px; }
+  .layout-main { margin-left:260px; }
+  .page-wrapper { padding: 24px; }
+}
+@media (max-width: 768px) {
+  .layout-sidebar { width: 0; }
+  .layout-main { margin-left: 0; }
+  .page-wrapper { padding: 20px; }
+}
+@media (max-width: 576px) {
+  .page-wrapper { padding: 16px; }
+}

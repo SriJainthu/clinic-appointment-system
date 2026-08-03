@@ -1,0 +1,58 @@
+@if (isOpen) {
+
+<div class="dialog-overlay" (click)="onCancel()">
+
+  <div
+    class="dialog-box"
+    (click)="$event.stopPropagation()"
+  >
+
+    <!-- Top Glow -->
+    <div class="dialog-glow"></div>
+
+    <!-- Icon -->
+    <div class="dialog-icon">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+    </div>
+
+    <!-- Content -->
+    <div class="dialog-content">
+
+      <h3 class="dialog-title">
+        {{ title }}
+      </h3>
+
+      <p class="dialog-message">
+        {{ message }}
+      </p>
+
+    </div>
+
+    <!-- Actions -->
+    <div class="dialog-actions">
+
+      <button
+        type="button"
+        class="btn-cancel"
+        (click)="onCancel()"
+      >
+        <i class="fa-solid fa-xmark"></i>
+        <span>Cancel</span>
+      </button>
+
+      <button
+        type="button"
+        class="btn-confirm"
+        (click)="onConfirm()"
+      >
+        <i class="fa-solid fa-check"></i>
+        <span>{{ confirmLabel }}</span>
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+}

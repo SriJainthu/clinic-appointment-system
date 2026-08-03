@@ -1,0 +1,38 @@
+<div class="app-layout">
+
+  <!-- Animated background layer -->
+  <div class="animated-bg">
+    <div class="mesh-gradient"></div>
+
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+    <div class="bg-blob blob-4"></div>
+
+    <div class="particles">
+      @for (p of particleArray; track $index) {
+        <span class="particle"></span>
+      }
+    </div>
+
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- Sidebar -->
+  <aside class="layout-sidebar">
+    <app-sidebar></app-sidebar>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="layout-main">
+    <header class="layout-navbar">
+      <app-navbar></app-navbar>
+    </header>
+
+    <section class="page-wrapper">
+      <div class="page-container">
+        <router-outlet></router-outlet>
+      </div>
+    </section>
+  </main>
+</div>

@@ -1,0 +1,247 @@
+
+@if (!loading) {
+<div class="dashboard" >
+
+  <!-- ================= HERO ================= -->
+  <section class="dashboard-hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <span class="hero-badge">
+          <i class="fa-solid fa-heart-pulse"></i>
+          Clinic Management System
+        </span>
+
+        <h1>
+          Welcome Back 👋
+        </h1>
+
+        <p>
+          Here's a quick overview of your clinic today.
+          Manage doctors, patients and appointments from one place.
+        </p>
+      </div>
+
+      <div class="hero-icon">
+        <i class="fa-solid fa-hospital"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATISTICS ================= -->
+
+  <section class="stats-grid">
+
+    @for(card of statCards; track card.key){
+
+    <div class="stat-card">
+
+      <div class="stat-top">
+
+        <div
+          class="stat-icon"
+          [style.background]="card.color">
+
+          <i class="fa-solid" [class]="card.icon"></i>
+
+        </div>
+
+        <i class="fa-solid fa-arrow-trend-up trend-icon"></i>
+
+      </div>
+
+      <div class="stat-bottom">
+
+        <span class="stat-value">
+
+          {{ $any(stats)?.[card.key] ?? 0 }}
+
+        </span>
+
+        <span class="stat-label">
+
+          {{ card.label }}
+
+        </span>
+
+      </div>
+
+    </div>
+
+    }
+
+  </section>
+
+  <!-- ================= DASHBOARD BODY ================= -->
+
+  <section class="dashboard-grid">
+
+    <!-- LEFT -->
+
+    <div class="dashboard-panel">
+
+      <div class="panel-header">
+
+        <div>
+
+          <h3>
+            Appointment Overview
+          </h3>
+
+          <p>
+            Status distribution of appointments
+          </p>
+
+        </div>
+
+        <div class="panel-icon">
+
+          <i class="fa-solid fa-chart-pie"></i>
+
+        </div>
+
+      </div>
+
+      @if(hasChartData){
+
+      <div class="chart-wrapper">
+
+        <canvas
+          baseChart
+          [data]="chartData"
+          [options]="chartOptions"
+          type="doughnut">
+
+        </canvas>
+
+      </div>
+
+      } @else {
+
+      <div class="empty-state">
+
+        <i class="fa-solid fa-chart-line"></i>
+
+        <h4>No Data Available</h4>
+
+        <p>
+          Appointment statistics will appear here once bookings are created.
+        </p>
+
+      </div>
+
+      }
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="dashboard-panel">
+
+      <div class="panel-header">
+
+        <div>
+
+          <h3>
+            Recent Appointments
+          </h3>
+
+          <p>
+            Latest scheduled visits
+          </p>
+
+        </div>
+
+        <div class="panel-icon">
+
+          <i class="fa-solid fa-calendar-check"></i>
+
+        </div>
+
+      </div>
+
+      @if(recentAppointments.length>0){
+
+      <div class="recent-list">
+
+        @for(appt of recentAppointments; track appt.appointmentId){
+
+        <div class="recent-card">
+
+          <div class="avatar">
+
+            {{ appt.patientName?.charAt(0) }}
+
+          </div>
+
+          <div class="appointment-info">
+
+            <h4>
+
+              {{ appt.patientName }}
+
+            </h4>
+
+            <span>
+
+              Dr. {{ appt.doctorName }}
+
+            </span>
+
+            <small>
+
+              <i class="fa-regular fa-calendar"></i>
+
+              {{ appt.appointmentDate }}
+
+            </small>
+
+          </div>
+
+          <div
+            class="status"
+
+            [class.completed]="appt.status==='Completed'"
+
+            [class.pending]="appt.status==='Scheduled'"
+
+            [class.cancelled]="appt.status==='Cancelled'">
+
+            {{ appt.status }}
+
+          </div>
+
+        </div>
+
+        }
+
+      </div>
+
+      }
+
+      @else{
+
+      <div class="empty-state">
+
+        <i class="fa-solid fa-calendar-xmark"></i>
+
+        <h4>No Appointments</h4>
+
+        <p>
+          There are no recent appointments yet.
+        </p>
+
+      </div>
+
+      }
+
+    </div>
+
+  </section>
+
+</div>
+} @else {
+  <div class="dashboard-loading">
+    <div class="spinner-dot"></div>
+    <p>Loading dashboard...</p>
+  </div>
+}

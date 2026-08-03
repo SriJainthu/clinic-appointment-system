@@ -1,0 +1,449 @@
+<div class="profile-page">
+
+  <div class="page-header">
+
+    <div>
+
+      <div class="page-badge">
+        <i class="fa-solid fa-user-gear"></i>
+        Account Settings
+      </div>
+
+      <h1>My Profile</h1>
+
+      <p>
+        View and manage your personal information,
+        security and account preferences.
+      </p>
+
+    </div>
+
+  </div>
+
+  @if (!loading) {
+
+    <!-- ========================= ADMIN ========================= -->
+
+    @if (role === 'ADMIN') {
+
+      <div class="form-card">
+
+        <div class="admin-info">
+
+          <div class="profile-avatar">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+
+          <h3>Administrator Account</h3>
+
+          <p>
+            You are logged in as an administrator.
+            Profile editing for administrator accounts
+            isn't available in this version.
+          </p>
+
+        </div>
+
+      </div>
+
+    }
+
+    <!-- ========================= DOCTOR ========================= -->
+
+    @if (role === 'DOCTOR') {
+
+      <div class="form-card">
+
+        <div class="form-progress"></div>
+
+        <div class="section-title">
+          <i class="fa-solid fa-user-doctor"></i>
+          Professional Information
+        </div>
+
+        <form
+          [formGroup]="doctorForm"
+          (ngSubmit)="saveDoctorProfile()"
+        >
+
+          <div class="form-grid">
+
+            <div class="form-group">
+
+              <label>Full Name</label>
+
+              <div class="input-wrapper">
+
+                <i class="fa-solid fa-user input-icon"></i>
+
+                <input
+                  type="text"
+                  formControlName="doctorName"
+                  [class.input-error]="df['doctorName'].invalid && df['doctorName'].touched"
+                />
+
+              </div>
+
+            </div>
+
+            <div class="form-group">
+
+              <label>Specialization</label>
+
+              <div class="input-wrapper">
+
+                <i class="fa-solid fa-stethoscope input-icon"></i>
+
+                <input
+                  type="text"
+                  formControlName="specialization"
+                />
+
+              </div>
+
+            </div>
+
+            <div class="form-group">
+
+              <label>Experience</label>
+
+              <div class="input-wrapper">
+
+                <i class="fa-solid fa-award input-icon"></i>
+
+                <input
+                  type="number"
+                  formControlName="experience"
+                />
+
+              </div>
+
+            </div>
+
+            <div class="form-group">
+
+              <label>Consultation Fee</label>
+
+              <div class="input-wrapper">
+
+                <i class="fa-solid fa-indian-rupee-sign input-icon"></i>
+
+                <input
+                  type="number"
+                  formControlName="consultationFee"
+                />
+
+              </div>
+
+            </div>
+
+            <div class="form-group">
+
+              <label>Phone</label>
+
+              <div class="input-wrapper">
+
+                <i class="fa-solid fa-phone input-icon"></i>
+
+                <input
+                  type="text"
+                  formControlName="phone"
+                  [class.input-error]="df['phone'].invalid && df['phone'].touched"
+                />
+
+              </div>
+
+            </div>
+
+            <div class="form-group">
+
+              <label>Email</label>
+
+              <div class="input-wrapper">
+
+                <i class="fa-solid fa-envelope input-icon"></i>
+
+                <input
+                  type="email"
+                  formControlName="email"
+                  [class.input-error]="df['email'].invalid && df['email'].touched"
+                />
+
+              </div>
+
+            </div>
+
+            <div class="form-group">
+
+              <label>Availability</label>
+
+              <div class="input-wrapper">
+
+                <i class="fa-solid fa-calendar-check input-icon"></i>
+
+                <select formControlName="availability">
+
+                  <option value="AVAILABLE">
+                    Available
+                  </option>
+
+                  <option value="UNAVAILABLE">
+                    Unavailable
+                  </option>
+
+                </select>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="form-actions">
+
+            <button
+              type="submit"
+              class="btn-primary"
+            >
+              <i class="fa-solid fa-floppy-disk"></i>
+              Save Changes
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    }
+
+    <!-- ========================= PATIENT ========================= -->
+
+    @if (role === 'PATIENT') {
+
+      <div class="form-card">
+
+        <div class="form-progress"></div>
+
+        <div class="section-title">
+          <i class="fa-solid fa-user"></i>
+          Personal Information
+        </div>
+
+        <form
+          [formGroup]="patientForm"
+          (ngSubmit)="savePatientProfile()"
+        >
+
+          <div class="form-grid">
+
+            <div class="form-group">
+
+              <label>Full Name</label>
+
+              <div class="input-wrapper">
+
+                <i class="fa-solid fa-user input-icon"></i>
+
+                <input
+                  type="text"
+                  formControlName="patientName"
+                  [class.input-error]="ptf['patientName'].invalid && ptf['patientName'].touched"
+                />
+
+              </div>
+
+            </div>
+
+            <div class="form-group">
+
+              <label>Age</label>
+
+              <div class="input-wrapper">
+
+                <i class="fa-solid fa-cake-candles input-icon"></i>
+
+                <input
+                  type="number"
+                  formControlName="age"
+                />
+
+              </div>
+
+            </div>
+
+            <div class="form-group">
+
+              <label>Phone</label>
+
+              <div class="input-wrapper">
+
+                <i class="fa-solid fa-phone input-icon"></i>
+
+                <input
+                  type="text"
+                  formControlName="phone"
+                  [class.input-error]="ptf['phone'].invalid && ptf['phone'].touched"
+                />
+
+              </div>
+
+            </div>
+
+            <div class="form-group">
+
+              <label>Email</label>
+
+              <div class="input-wrapper">
+
+                <i class="fa-solid fa-envelope input-icon"></i>
+
+                <input
+                  type="email"
+                  formControlName="email"
+                  [class.input-error]="ptf['email'].invalid && ptf['email'].touched"
+                />
+
+              </div>
+
+            </div>
+
+            <div class="form-group full-width">
+
+              <label>Address</label>
+
+              <div class="input-wrapper">
+
+                <i class="fa-solid fa-location-dot input-icon"></i>
+
+                <input
+                  type="text"
+                  formControlName="address"
+                />
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="form-actions">
+
+            <button
+              type="submit"
+              class="btn-primary"
+            >
+              <i class="fa-solid fa-floppy-disk"></i>
+              Save Changes
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    }
+
+    <!-- ========================= PASSWORD ========================= -->
+
+    @if (role === 'DOCTOR' || role === 'PATIENT') {
+
+      <div class="form-card">
+
+        <div class="section-title">
+          <i class="fa-solid fa-lock"></i>
+          Change Password
+        </div>
+
+        <form
+          [formGroup]="passwordForm"
+          (ngSubmit)="changePassword()"
+        >
+
+          <div class="form-grid">
+
+            <div class="form-group">
+
+              <label>New Password</label>
+
+              <div class="input-wrapper">
+
+                <i class="fa-solid fa-key input-icon"></i>
+
+                <input
+                  type="password"
+                  formControlName="newPassword"
+                  placeholder="Minimum 6 characters"
+                  [class.input-error]="pf['newPassword'].invalid && pf['newPassword'].touched"
+                />
+
+              </div>
+
+              @if (pf['newPassword'].invalid && pf['newPassword'].touched) {
+
+                <div class="error-text">
+                  <i class="fa-solid fa-circle-exclamation"></i>
+                  Password must be at least 6 characters.
+                </div>
+
+              }
+
+            </div>
+
+            <div class="form-group">
+
+              <label>Confirm Password</label>
+
+              <div class="input-wrapper">
+
+                <i class="fa-solid fa-lock input-icon"></i>
+
+                <input
+                  type="password"
+                  formControlName="confirmPassword"
+                  placeholder="Re-enter password"
+                  [class.input-error]="pf['confirmPassword'].invalid && pf['confirmPassword'].touched"
+                />
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="form-actions">
+
+            <button
+              type="submit"
+              class="btn-secondary"
+            >
+              <i class="fa-solid fa-key"></i>
+              Update Password
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    }
+
+  } @else {
+
+    <div class="form-card">
+
+      <div class="loading-text">
+
+        <i class="fa-solid fa-spinner fa-spin"></i>
+
+        <p>Loading profile...</p>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>

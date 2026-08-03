@@ -60,7 +60,7 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("http://localhost:4200",System.getenv().getOrDefault("https://clinic-appointment-system-three.vercel.app/", "http://localhost:4200"))); // Angular dev server
+        config.setAllowedOrigins(List.of("http://localhost:4200",System.getenv().getOrDefault("FRONTEND_URL", "http://localhost:4200"))); // Angular dev server
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);

@@ -3,7 +3,8 @@ backend/appointment-system/target/
 backend/appointment-system/.mvn/
 backend/appointment-system/*.iml
 backend/appointment-system/.idea/
-
+backend/appointment-system/.idea/
+backend/appointment-system/.idea/
 # Frontend (Angular/Node)
 frontend/clinic-app/node_modules/
 frontend/clinic-app/dist/
